@@ -5,63 +5,77 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#DFE5E0;--ink:#1E2722;--mut:#7D8A80;--dk:158,172,161}
+:root{--bg:#DFE5E0;--ink:#1E2722;--mut:#7D8A80;--dk:158,172,161;--hl:255,255,255;--hla:1}
+[data-theme=dark]{--bg:#22252D;--ink:#DDE1E8;--mut:#6B7280;--dk:7,8,11;--hl:255,255,255;--hla:.07}
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;background:var(--bg);font-family:Geist,system-ui,sans-serif;color:var(--ink)}
+html,body{margin:0;height:100%;background:var(--bg);font-family:Geist,system-ui,sans-serif;color:var(--ink);transition:background .5s,color .5s}
 body{display:flex;flex-direction:column;align-items:center}
 header{width:100%;display:flex;align-items:center;justify-content:space-between;padding:22px 32px 10px;gap:16px}
-.brand{font-weight:600;font-size:18px;letter-spacing:-.2px}
+.brand{font-weight:600;font-size:18px;letter-spacing:-.2px;min-width:220px}
 .brand span{color:var(--mut);font-weight:400;font-size:14px;margin-left:8px}
-.seg{position:relative;display:flex;padding:6px;border-radius:999px;background:var(--bg);
-box-shadow:inset 5px 5px 10px rgba(var(--dk),.7),inset -5px -5px 10px #fff}
+.seg{position:relative;display:flex;padding:6px;border-radius:999px;background:var(--bg);transition:background .5s,box-shadow .5s;
+box-shadow:inset 5px 5px 10px rgba(var(--dk),.7),inset -5px -5px 10px rgba(var(--hl),var(--hla))}
 .seg button{position:relative;z-index:1;border:0;background:none;font:500 15px Geist,system-ui;color:var(--mut);
 padding:11px 24px;border-radius:999px;cursor:pointer;display:flex;align-items:center;gap:8px;transition:color .3s}
 .seg button svg{width:17px;height:17px}
 .seg button.on{color:#fff}
+.seg.sm button{padding:9px 14px}
 .pill{position:absolute;top:6px;bottom:6px;left:6px;border-radius:999px;background:linear-gradient(135deg,#FF9466,#FF5527);
 box-shadow:4px 4px 10px rgba(255,85,39,.35);transition:transform .55s cubic-bezier(.5,1.6,.4,1),width .55s cubic-bezier(.5,1.6,.4,1)}
-.spacer{width:120px}
+.right{min-width:220px;display:flex;justify-content:flex-end}
 main{flex:1;width:100%;display:flex;align-items:center;justify-content:center;padding:14px 24px 28px;min-height:0}
 .frame{position:relative;border-radius:28px;overflow:hidden;background:var(--bg);
-box-shadow:18px 18px 40px rgba(var(--dk),.75),-16px -16px 36px #fff;transition:width .6s cubic-bezier(.6,0,.2,1),height .6s cubic-bezier(.6,0,.2,1),border-radius .6s}
+box-shadow:18px 18px 40px rgba(var(--dk),.75),-16px -16px 36px rgba(var(--hl),var(--hla));transition:width .6s cubic-bezier(.6,0,.2,1),height .6s cubic-bezier(.6,0,.2,1),border-radius .6s,background .5s,box-shadow .5s}
 .frame.phone{border-radius:44px}
 iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:1;transition:opacity .25s}
 iframe.fade{opacity:0}
-@media (max-width:640px){header{padding:16px 14px 6px;justify-content:center}.brand,.spacer{display:none}.seg button{padding:10px 18px}}
+@media (max-width:760px){header{padding:16px 12px 6px;justify-content:center;gap:10px}.brand{display:none}.right{min-width:0}.seg button{padding:10px 14px}.seg.sm button{padding:10px 11px}.seg.sm button .lb{display:none}}
+@media (max-width:400px){.seg button{padding:9px 11px;font-size:14px;gap:6px}}
 </style></head>
 <body>
 <header>
 <div class="brand">Lull<span>liquid neumorphic focus kit</span></div>
-<div class="seg" role="tablist">
-<div class="pill" id="pill"></div>
-<button id="bWeb" role="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Web</button>
-<button id="bPhone" role="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>Phone</button>
+<div class="seg" id="segView" role="tablist" aria-label="Format">
+<div class="pill"></div>
+<button data-v="web" role="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Web</button>
+<button data-v="phone" role="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>Phone</button>
 </div>
-<div class="spacer"></div>
+<div class="right"><div class="seg sm" id="segTheme" role="tablist" aria-label="Theme">
+<div class="pill"></div>
+<button data-v="light" role="tab" aria-label="Light mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="lb">Light</span></button>
+<button data-v="dark" role="tab" aria-label="Dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><span class="lb">Dark</span></button>
+</div></div>
 </header>
 <main id="main"><div class="frame" id="frame"><iframe id="view" title="Lull animation"></iframe></div></main>
 <script>
-const frame=document.getElementById('frame'),view=document.getElementById('view'),main=document.getElementById('main'),pill=document.getElementById('pill');
-const B={web:document.getElementById('bWeb'),phone:document.getElementById('bPhone')};
-let mode=null;
+const frame=document.getElementById('frame'),view=document.getElementById('view'),main=document.getElementById('main');
+const segs={view:document.getElementById('segView'),theme:document.getElementById('segTheme')};
+const st={view:null,theme:null};
 function size(){
-const r=main.getBoundingClientRect(),aw=r.width-48,ah=r.height-42,ar=mode==='phone'?9/16:4/3;
+const r=main.getBoundingClientRect(),aw=r.width-48,ah=r.height-42,ar=st.view==='phone'?9/16:4/3;
 let w=aw,h=w/ar; if(h>ah){h=ah;w=h*ar;}
 frame.style.width=w+'px';frame.style.height=h+'px';
 }
-function movePill(){const b=B[mode];pill.style.width=b.offsetWidth+'px';pill.style.transform=`translateX(${b.offsetLeft-6}px)`;}
-function set(m,first){
-if(m===mode)return; mode=m;
-for(const k in B){B[k].classList.toggle('on',k===m);B[k].setAttribute('aria-selected',k===m);}
-frame.classList.toggle('phone',m==='phone'); movePill(); size();
-const src='stage.html'+(m==='phone'?'?portrait':'');
+function movePill(k){const s=segs[k],b=s.querySelector(`[data-v="${st[k]}"]`),p=s.querySelector('.pill');
+p.style.width=b.offsetWidth+'px';p.style.transform=`translateX(${b.offsetLeft-6}px)`;}
+function load(first){
+const src=(st.theme==='dark'?'stage-dark.html':'stage.html')+(st.view==='phone'?'?portrait':'');
 if(first){view.src=src;}else{view.classList.add('fade');setTimeout(()=>{view.src=src;view.onload=()=>view.classList.remove('fade');},250);}
-history.replaceState(null,'','#'+m);
+history.replaceState(null,'','#'+st.view+(st.theme==='dark'?'-dark':''));
 }
-B.web.onclick=()=>set('web'); B.phone.onclick=()=>set('phone');
-addEventListener('resize',()=>{size();movePill();});
-const start=location.hash==='#phone'||(location.hash!=='#web'&&innerWidth<700)?'phone':'web';
-document.fonts.ready.then(()=>movePill());
-set(start,true);
+function set(k,v,first){
+if(st[k]===v)return; st[k]=v;
+segs[k].querySelectorAll('button').forEach(b=>{const on=b.dataset.v===v;b.classList.toggle('on',on);b.setAttribute('aria-selected',on);});
+if(k==='view'){frame.classList.toggle('phone',v==='phone');size();}
+if(k==='theme'){document.documentElement.dataset.theme=v;}
+movePill(k); if(!first)load(false);
+}
+for(const k in segs) segs[k].querySelectorAll('button').forEach(b=>b.onclick=()=>set(k,b.dataset.v));
+addEventListener('resize',()=>{size();movePill('view');movePill('theme');});
+const h=location.hash.slice(1);
+set('view',h.startsWith('phone')||(!h.startsWith('web')&&innerWidth<700)?'phone':'web',true);
+set('theme',h.endsWith('-dark')||(!h&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light',true);
+load(true);
+document.fonts.ready.then(()=>{movePill('view');movePill('theme');});
 </script>
 </body></html>
